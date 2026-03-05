@@ -1,0 +1,295 @@
+# ═══════════════════════════════════════════════════════════════════════
+# QwertySwitcher v2.0.0 — CI Build
+#
+# Trigger: push tag v* (e.g. v2.0.0) or manual dispatch
+# Output: GitHub Release with:
+#   - QwertySwitcher-2.0.0-arm64.dmg  (Apple Silicon)
+#   - QwertySwitcher-2.0.0.dmg        (Universal — M + Intel)
+#   - QwertySwitcher-2.0.0-x64.exe    (Windows)
+#
+# Note: Universal binary MUST be built on Apple Silicon runner (macos-14)
+# because electron-builder needs arm64 native modules + cross-compiles x64.
+# ═══════════════════════════════════════════════════════════════════════
+
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # ─── macOS Universal (arm64 + x64 in one binary) ─────────────────────
+  build-mac-universal:
+    runs-on: macos-14   # Apple Silicon runner (can build universal)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Prepare package.json for Electron
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.name = 'qwerty-switcher';
+          pkg.version = '2.0.0';
+          pkg.main = 'electron/main.cjs';
+          if (pkg.peerDependencies) {
+            pkg.dependencies = pkg.dependencies || {};
+            if (pkg.peerDependencies.react)        pkg.dependencies.react = pkg.peerDependencies.react;
+            if (pkg.peerDependencies['react-dom']) pkg.dependencies['react-dom'] = pkg.peerDependencies['react-dom'];
+            delete pkg.peerDependencies;
+          }
+          delete pkg.peerDependenciesMeta;
+          delete pkg.pnpm;
+          delete pkg.private;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+          "
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron toolchain
+        run: |
+          npm install --save-dev electron electron-builder @electron/rebuild
+          npm install uiohook-napi
+
+      - name: Rebuild native modules
+        run: npx @electron/rebuild -f -w uiohook-napi
+
+      - name: Build frontend (Vite)
+        run: npx vite build
+
+      - name: Build DMG (Universal)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --universal --publish never
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-universal-dmg
+          path: |
+            release/*.dmg
+            release/*.zip
+
+  # ─── macOS arm64 (separate, smaller DMG) ────────────────────────────
+  build-mac-arm64:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Prepare package.json
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.name = 'qwerty-switcher';
+          pkg.version = '2.0.0';
+          pkg.main = 'electron/main.cjs';
+          if (pkg.peerDependencies) {
+            pkg.dependencies = pkg.dependencies || {};
+            if (pkg.peerDependencies.react) pkg.dependencies.react = pkg.peerDependencies.react;
+            if (pkg.peerDependencies['react-dom']) pkg.dependencies['react-dom'] = pkg.peerDependencies['react-dom'];
+            delete pkg.peerDependencies;
+          }
+          delete pkg.peerDependenciesMeta;
+          delete pkg.pnpm;
+          delete pkg.private;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+          "
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron toolchain
+        run: |
+          npm install --save-dev electron electron-builder @electron/rebuild
+          npm install uiohook-napi
+
+      - name: Rebuild native modules
+        run: npx @electron/rebuild -f -w uiohook-napi
+
+      - name: Build frontend
+        run: npx vite build
+
+      - name: Build DMG (arm64)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --arm64 --publish never
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-arm64-dmg
+          path: release/*.dmg
+
+  # ─── macOS Intel (x64) ──────────────────────────────────────────────
+  build-mac-x64:
+    runs-on: macos-13   # Intel runner
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Prepare package.json
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.name = 'qwerty-switcher';
+          pkg.version = '2.0.0';
+          pkg.main = 'electron/main.cjs';
+          if (pkg.peerDependencies) {
+            pkg.dependencies = pkg.dependencies || {};
+            if (pkg.peerDependencies.react) pkg.dependencies.react = pkg.peerDependencies.react;
+            if (pkg.peerDependencies['react-dom']) pkg.dependencies['react-dom'] = pkg.peerDependencies['react-dom'];
+            delete pkg.peerDependencies;
+          }
+          delete pkg.peerDependenciesMeta;
+          delete pkg.pnpm;
+          delete pkg.private;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+          "
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron toolchain
+        run: |
+          npm install --save-dev electron electron-builder @electron/rebuild
+          npm install uiohook-napi
+
+      - name: Rebuild native modules
+        run: npx @electron/rebuild -f -w uiohook-napi
+
+      - name: Build frontend
+        run: npx vite build
+
+      - name: Build DMG (x64)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --x64 --publish never
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-x64-dmg
+          path: release/*.dmg
+
+  # ─── Windows (x64) ──────────────────────────────────────────────────
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Prepare package.json
+        shell: node {0}
+        run: |
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.name = 'qwerty-switcher';
+          pkg.version = '2.0.0';
+          pkg.main = 'electron/main.cjs';
+          if (pkg.peerDependencies) {
+            pkg.dependencies = pkg.dependencies || {};
+            if (pkg.peerDependencies.react) pkg.dependencies.react = pkg.peerDependencies.react;
+            if (pkg.peerDependencies['react-dom']) pkg.dependencies['react-dom'] = pkg.peerDependencies['react-dom'];
+            delete pkg.peerDependencies;
+          }
+          delete pkg.peerDependenciesMeta;
+          delete pkg.pnpm;
+          delete pkg.private;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron toolchain
+        run: |
+          npm install --save-dev electron electron-builder @electron/rebuild
+          npm install uiohook-napi
+
+      - name: Build frontend
+        run: npx vite build
+
+      - name: Build EXE (x64)
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-x64-exe
+          path: |
+            release/*.exe
+            release/*.msi
+
+  # ─── GitHub Release ─────────────────────────────────────────────────
+  release:
+    needs: [build-mac-universal, build-mac-arm64, build-mac-x64, build-win]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        run: find artifacts -type f | head -30
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: QwertySwitcher ${{ github.ref_name }}
+          body: |
+            ## QwertySwitcher ${{ github.ref_name }}
+
+            ### Downloads
+
+            | Platform | Architecture | File |
+            |----------|-------------|------|
+            | macOS | Universal (M1/M2/M3 + Intel) | `.dmg` (universal) |
+            | macOS | Apple Silicon only | `.dmg` (arm64) |
+            | macOS | Intel only | `.dmg` (x64) |
+            | Windows | x64 | `.exe` |
+
+            ### First launch (macOS)
+            1. Open the `.dmg` and drag QwertySwitcher to Applications
+            2. Launch QwertySwitcher
+            3. macOS will ask for **Accessibility** permission:
+               System Settings > Privacy & Security > Accessibility > add QwertySwitcher
+            4. Install `im-select` for layout switching:
+               ```
+               brew tap daipeihust/tap && brew install im-select
+               ```
+
+            ### First launch (Windows)
+            Windows may show a SmartScreen warning. Click "More info" > "Run anyway".
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/**/*.dmg
+            artifacts/**/*.zip
+            artifacts/**/*.exe
+            artifacts/**/*.msi

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Allow loading unsigned native modules (uiohook-napi) -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <!-- Allow JIT for V8 engine -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!-- Disable Library Validation (needed for native addons like uiohook-napi) -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <!-- Allow loading dylibs from outside bundle -->
+    <key>com.apple.security.cs.disable-executable-page-protection</key>
+    <true/>
+    <!-- Accessibility: required for uiohook-napi global keyboard hook -->
+    <!-- Note: This entitlement declares intent; user must still grant
+         permission in System Settings > Privacy > Accessibility -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+</dict>
+</plist>

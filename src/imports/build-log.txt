@@ -1,0 +1,50 @@
+mbnn@MacBook-Air-MBNN QwertySwitcher % chmod +x scripts/obfuscate-build.sh && npx pnpm run electron:build:mac:universal:secure
+
+> qwertyswitcher@2.0.0 electron:build:mac:universal:secure /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+> CSC_IDENTITY_AUTO_DISCOVERY=false vite build --base ./ && ./scripts/obfuscate-build.sh --restore-after && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal --publish never
+
+vite v6.3.5 building for production...
+✓ 2015 modules transformed.
+dist/index.html                   0.43 kB │ gzip:   0.28 kB
+dist/assets/index-BYP7zT94.css   94.75 kB │ gzip:  15.67 kB
+dist/assets/index-C_CC5uk6.js   677.74 kB │ gzip: 193.46 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.08s
+🔐 QwertySwitcher — Code Obfuscation
+═══════════════════════════════════════════════════════════════════════
+
+📦 Создаю резервную копию dist/ → dist-backup/
+
+🔧 Обфускация Vite bundle (dist/assets/*.js)...
+   → index-C_CC5uk6.js
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: dist/assets/index-C_CC5uk6.js... 
+✅ Vite bundle обфусцирован
+
+🔧 Обфускация electron/main.cjs...
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/dist/webpack:/javascript-obfuscator/src/cli/utils/SourceCodeFileUtils.ts:91
+        throw new ReferenceError(`Given input path must be a valid ${availableFilePaths} file or directory path`);
+              ^
+ReferenceError: Given input path must be a valid `.js` file or directory path
+    at u.readSourceCode (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/dist/webpack:/javascript-obfuscator/src/cli/utils/SourceCodeFileUtils.ts:91:15)
+    at w.apply (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/dist/webpack:/javascript-obfuscator/src/cli/JavaScriptObfuscatorCLI.ts:105:57)
+    at w.run (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/dist/webpack:/javascript-obfuscator/src/decorators/Initializable.ts:65:39)
+    at t.JavaScriptObfuscatorCLI.obfuscate (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/dist/webpack:/javascript-obfuscator/src/JavaScriptObfuscatorCLIFacade.ts:10:33)
+    at Object.<anonymous> (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/javascript-obfuscator@4.1.1/node_modules/javascript-obfuscator/bin/javascript-obfuscator:3:30)
+    at Module._compile (node:internal/modules/cjs/loader:1804:14)
+    at Object..js (node:internal/modules/cjs/loader:1936:10)
+    at Module.load (node:internal/modules/cjs/loader:1525:32)
+    at Module._load (node:internal/modules/cjs/loader:1327:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+ ELIFECYCLE  Command failed with exit code 1.

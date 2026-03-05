@@ -1,0 +1,96 @@
+mbnn@MacBook-Air-MBNN QwertySwitcher % cat electron-builder.yml
+# ═══════════════════════════════════════════════════════════════════════
+# QwertySwitcher v2.0.0 — Electron Builder Configuration
+# ═══════════════════════════════════════════════════════════════════════
+
+appId: ru.qwertyswitcher.app
+productName: QwertySwitcher
+copyright: "© 2026 QwertySwitcher"
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - "!**/*.map"
+  - "!electron/**/*.backup"
+  - "!electron/**/*.cjs.backup"
+
+# Tray icons копируются в ресурсы .app
+# ВАЖНО: файлы ДОЛЖНЫ существовать, иначе electron-builder упадёт.
+# Скрипт setup-electron.sh генерирует их автоматически на шаге 2.
+extraResources:
+  - from: build/trayTemplate.png
+    to: trayTemplate.png
+  - from: build/trayTemplate@2x.png
+    to: trayTemplate@2x.png
+
+extraMetadata:
+  main: electron/main.cjs
+
+nodeGypRebuild: false
+
+# ─── Ad-hoc Code Signing (macOS) ─────────────────────────────────────
+# Без Developer ID — ad-hoc подпись через afterPack hook.
+# Даёт: Accessibility permission persistence, ПКМ > «Открыть» работает,
+# macOS не показывает «приложение повреждено».
+# Не даёт: Gatekeeper bypass, нотаризация.
+afterPack: ./scripts/ad-hoc-sign.cjs
+
+# ─── macOS ────────────────────────────────────────────────────────────
+mac:
+  # ТОЛЬКО dmg — никаких zip, dir, pkg
+  # arch НЕ указан — управляется через CLI-флаги (--arm64, --x64, --universal)
+  target:
+    - target: dmg
+  icon: build/icon.icns
+  category: public.app-category.utilities
+  darkModeSupport: true
+  # Ad-hoc подпись через afterPack → electron-builder signing ОТКЛЮЧЁН
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  identity: null
+  forceCodeSigning: false
+  # entitlements не используются при ad-hoc без hardened runtime
+  # (сохранены в build/entitlements.mac.plist для будущей Developer ID подписи)
+  minimumSystemVersion: "10.15"
+  extendInfo:
+    NSAccessibilityUsageDescription: "QwertySwitcher needs Accessibility access to detect keyboard input and automatically switch keyboard layouts."
+    CFBundleDisplayName: "QwertySwitcher"
+    CFBundleName: "QwertySwitcher"
+    CFBundleVersion: "2.0.0"
+    CFBundleShortVersionString: "2.0.0"
+
+dmg:
+  title: "QwertySwitcher 2.0.0"
+  iconSize: 128
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+  window:
+    width: 540
+    height: 380
+  format: UDZO
+  internetEnabled: false
+
+# ─── Windows ──────────────────────────────────────────────────────────
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+afterPack: ./scripts/afterPack.js

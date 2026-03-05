@@ -1,0 +1,123 @@
+mbnn@MacBook-Air-MBNN QwertySwitcher % npx pnpm run electron:build:mac:universal:secure
+
+> qwertyswitcher@2.0.0 electron:build:mac:universal:secure /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+> CSC_IDENTITY_AUTO_DISCOVERY=false vite build --base ./ && ./scripts/obfuscate-build.sh --restore-after && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal --publish never
+
+vite v6.3.5 building for production...
+✓ 2015 modules transformed.
+dist/index.html                   0.43 kB │ gzip:   0.28 kB
+dist/assets/index-BYP7zT94.css   94.75 kB │ gzip:  15.67 kB
+dist/assets/index-C_CC5uk6.js   677.74 kB │ gzip: 193.46 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.15s
+🔐 QwertySwitcher — Code Obfuscation
+═══════════════════════════════════════════════════════════════════════
+
+📦 Создаю резервную копию dist/ → dist-backup/
+
+🔧 Обфускация Vite bundle (dist/assets/*.js)...
+   → index-C_CC5uk6.js
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: dist/assets/index-C_CC5uk6.js... 
+✅ Vite bundle обфусцирован
+
+🔧 Обфускация electron/main.cjs...
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: electron/_main_tmp.js... 
+✅ electron/main.cjs обфусцирован
+
+🔧 Обфускация electron/preload.cjs...
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: electron/_preload_tmp.js... 
+✅ electron/preload.cjs обфусцирован
+
+═══════════════════════════════════════════════════════════════════════
+✅ Обфускация завершена!
+🔄 Восстановление оригинальных electron/*.cjs...
+   ✅ electron/main.cjs восстановлен
+   ✅ electron/preload.cjs восстановлен
+  • electron-builder  version=26.8.1 os=25.3.0
+  • loaded configuration  file=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/electron-builder.yml
+  • writing effective config  file=release/builder-effective-config.yaml
+  • executing @electron/rebuild  electronVersion=40.6.1 arch=x64 buildFromSource=false workspaceRoot=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • preparing       moduleName=uiohook-napi arch=x64
+  • finished        moduleName=uiohook-napi arch=x64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=x64 electron=40.6.1 appOutDir=release/mac-universal-x64-temp
+  • downloading     url=https://github.com/electron/electron/releases/download/v40.6.1/electron-v40.6.1-darwin-x64.zip size=119 MB parts=8
+  • downloaded      url=https://github.com/electron/electron/releases/download/v40.6.1/electron-v40.6.1-darwin-x64.zip duration=51.26s
+  • searching for node modules  pm=pnpm searchDir=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+(node:43148) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[Ad-hoc Sign] ═══════════════════════════════════════
+[Ad-hoc Sign] Signing: /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-x64-temp/QwertySwitcher.app
+[Ad-hoc Sign] Identity: ad-hoc (-)
+
+
+[Ad-hoc Sign] Verifying signature...
+[Ad-hoc Sign] /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-x64-temp/QwertySwitcher.app: valid on disk
+/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-x64-temp/QwertySwitcher.app: satisfies its Designated Requirement
+[Ad-hoc Sign] Signature details:
+[Ad-hoc Sign]   Signature=adhoc
+[Ad-hoc Sign]   TeamIdentifier=not set
+
+[Ad-hoc Sign] Ad-hoc signing complete
+[Ad-hoc Sign] ═══════════════════════════════════════
+
+  • executing @electron/rebuild  electronVersion=40.6.1 arch=arm64 buildFromSource=false workspaceRoot=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • preparing       moduleName=uiohook-napi arch=arm64
+  • finished        moduleName=uiohook-napi arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=40.6.1 appOutDir=release/mac-universal-arm64-temp
+  • downloading     url=https://github.com/electron/electron/releases/download/v40.6.1/electron-v40.6.1-darwin-arm64.zip size=114 MB parts=8
+  • downloaded      url=https://github.com/electron/electron/releases/download/v40.6.1/electron-v40.6.1-darwin-arm64.zip duration=57.04s
+  • searching for node modules  pm=pnpm searchDir=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+
+[Ad-hoc Sign] ═══════════════════════════════════════
+[Ad-hoc Sign] Signing: /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app
+[Ad-hoc Sign] Identity: ad-hoc (-)
+
+/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app: replacing existing signature
+
+[Ad-hoc Sign] Verifying signature...
+[Ad-hoc Sign] /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app: valid on disk
+/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app: satisfies its Designated Requirement
+[Ad-hoc Sign] Signature details:
+[Ad-hoc Sign]   Signature=adhoc
+[Ad-hoc Sign]   TeamIdentifier=not set
+
+[Ad-hoc Sign] Ad-hoc signing complete
+[Ad-hoc Sign] ═══════════════════════════════════════
+
+  • packaging       platform=darwin arch=universal electron=40.6.1 appOutDir=release/mac-universal
+{
+  uniqueToX64: [],
+  uniqueToArm64: [
+    'Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node'
+  ]
+}
+  ⨯ While trying to merge mach-o files across your apps we found a mismatch, the number of mach-o files is not the same between the arm64 and x64 builds  failedTask=build stackTrace=Error: While trying to merge mach-o files across your apps we found a mismatch, the number of mach-o files is not the same between the arm64 and x64 builds
+    at makeUniversalApp (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/@electron+universal@2.0.3/node_modules/@electron/universal/src/index.ts:140:13)
+    at MacPackager.doPack (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/app-builder-lib@26.8.1_dmg-builder@26.8.1_electron-builder-squirrel-windows@26.8.1/node_modules/app-builder-lib/src/macPackager.ts:188:9)
+    at MacPackager.pack (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/app-builder-lib@26.8.1_dmg-builder@26.8.1_electron-builder-squirrel-windows@26.8.1/node_modules/app-builder-lib/src/macPackager.ts:252:9)
+    at Packager.doBuild (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/app-builder-lib@26.8.1_dmg-builder@26.8.1_electron-builder-squirrel-windows@26.8.1/node_modules/app-builder-lib/src/packager.ts:538:11)
+    at executeFinally (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/builder-util@26.8.1/node_modules/builder-util/src/promise.ts:12:14)
+    at Packager.build (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/app-builder-lib@26.8.1_dmg-builder@26.8.1_electron-builder-squirrel-windows@26.8.1/node_modules/app-builder-lib/src/packager.ts:458:31)
+    at executeFinally (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/builder-util@26.8.1/node_modules/builder-util/src/promise.ts:12:14)
+ ELIFECYCLE  Command failed with exit code 1.

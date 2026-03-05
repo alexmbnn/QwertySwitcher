@@ -1,0 +1,6 @@
+@import 'tailwindcss' source(none);
+@source '../app/**/*.tsx';
+@source '../imports/**/*.tsx';
+@source '../imports/**/*.ts';
+
+@import 'tw-animate-css';

@@ -1,0 +1,86 @@
+mbnn@MacBook-Air-MBNN QwertySwitcher % rm -rf release/mac-universal-x64-temp release/mac-universal-arm64-temp release/mac-universal && npx pnpm run electron:build:mac:universal:secure
+
+> qwertyswitcher@2.0.0 electron:build:mac:universal:secure /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+> CSC_IDENTITY_AUTO_DISCOVERY=false vite build --base ./ && ./scripts/obfuscate-build.sh --restore-after && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal --publish never
+
+vite v6.3.5 building for production...
+✓ 2015 modules transformed.
+dist/index.html                   0.43 kB │ gzip:   0.28 kB
+dist/assets/index-BYP7zT94.css   94.75 kB │ gzip:  15.67 kB
+dist/assets/index-C_CC5uk6.js   677.74 kB │ gzip: 193.46 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.24s
+🔐 QwertySwitcher — Code Obfuscation
+═══════════════════════════════════════════════════════════════════════
+
+📦 Создаю резервную копию dist/ → dist-backup/
+
+🔧 Обфускация Vite bundle (dist/assets/*.js)...
+   → index-C_CC5uk6.js
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: dist/assets/index-C_CC5uk6.js... 
+✅ Vite bundle обфусцирован
+
+🔧 Обфускация electron/main.cjs...
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: electron/_main_tmp.js... 
+✅ electron/main.cjs обфусцирован
+
+🔧 Обфускация electron/preload.cjs...
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm.
+
+[javascript-obfuscator-cli] Obfuscating file: electron/_preload_tmp.js... 
+✅ electron/preload.cjs обфусцирован
+
+═══════════════════════════════════════════════════════════════════════
+✅ Обфускация завершена!
+🔄 Восстановление оригинальных electron/*.cjs...
+   ✅ electron/main.cjs восстановлен
+   ✅ electron/preload.cjs восстановлен
+  • electron-builder  version=26.8.1 os=25.3.0
+  • loaded configuration  file=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/electron-builder.yml
+  • writing effective config  file=release/builder-effective-config.yaml
+  • executing @electron/rebuild  electronVersion=40.6.1 arch=x64 buildFromSource=false workspaceRoot=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • preparing       moduleName=uiohook-napi arch=x64
+  • finished        moduleName=uiohook-napi arch=x64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=x64 electron=40.6.1 appOutDir=release/mac-universal-x64-temp
+  • searching for node modules  pm=pnpm searchDir=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+(node:68988) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[Ad-hoc Sign] Skipping temp dir (universal build — will sign after merge)
+  • executing @electron/rebuild  electronVersion=40.6.1 arch=arm64 buildFromSource=false workspaceRoot=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • preparing       moduleName=uiohook-napi arch=arm64
+  • finished        moduleName=uiohook-napi arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=40.6.1 appOutDir=release/mac-universal-arm64-temp
+  • searching for node modules  pm=pnpm searchDir=/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher
+[Ad-hoc Sign] Skipping temp dir (universal build — will sign after merge)
+  • packaging       platform=darwin arch=universal electron=40.6.1 appOutDir=release/mac-universal
+  ⨯ Command failed with a non-zero return code (1):
+lipo /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node -create -output /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node
+
+fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node and /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node have the same architectures (arm64) and can't be in the same fat output file  failedTask=build stackTrace=Error: Command failed with a non-zero return code (1):
+lipo /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node -create -output /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: /private/var/folders/88/x95v3_yj3ws6r7h58ncwg_hr0000gn/T/electron-universal-tQjYzO/Tmp.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node and /Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/release/mac-universal-arm64-temp/QwertySwitcher.app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node have the same architectures (arm64) and can't be in the same fat output file
+    at ChildProcess.<anonymous> (/Users/mbnn/Desktop/Dev/QwertySwitcher/QwertySwitcher/node_modules/.pnpm/@malept+cross-spawn-promise@2.0.0/node_modules/@malept/cross-spawn-promise/src/index.ts:174:16)
+    at ChildProcess.emit (node:events:508:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at Socket.<anonymous> (node:internal/child_process:457:11)
+    at Socket.emit (node:events:508:28)
+    at Pipe.<anonymous> (node:net:346:12)
+ ELIFECYCLE  Command failed with exit code 1.

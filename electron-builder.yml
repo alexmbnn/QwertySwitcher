@@ -1,0 +1,94 @@
+appId: ru.qwertyswitcher.app
+productName: QwertySwitcher
+copyright: "© 2026 QwertySwitcher"
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - "!**/*.map"
+  - "!**/*.ts"
+  - "!**/*.tsx"
+  - "!**/*.md"
+  - "!**/*.txt"
+  - "!**/LICENSE*"
+  - "!**/CHANGELOG*"
+  - "!electron/**/*.backup"
+  - "!electron/**/*.cjs.backup"
+  - "!node_modules/**/*"
+  - node_modules/uiohook-napi/**/*
+  - node_modules/node-gyp-build/**/*
+
+asar: true
+asarUnpack:
+  - "node_modules/uiohook-napi/**"
+  - "node_modules/node-gyp-build/**"
+
+extraResources:
+  - from: build/trayTemplate.png
+    to: trayTemplate.png
+  - from: build/trayTemplate@2x.png
+    to: trayTemplate@2x.png
+
+extraMetadata:
+  main: electron/main.cjs
+
+nodeGypRebuild: false
+
+# Оставляем только 2 языка вместо ~50 — экономит ~38 МБ
+electronLanguages:
+  - en
+  - ru
+
+afterPack: ./scripts/ad-hoc-sign.cjs
+
+mac:
+  target:
+    - target: dmg
+  icon: build/icon.icns
+  category: public.app-category.utilities
+  darkModeSupport: true
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  identity: null
+  forceCodeSigning: false
+  minimumSystemVersion: "10.15"
+  extendInfo:
+    NSAccessibilityUsageDescription: "QwertySwitcher needs Accessibility access to detect keyboard input and automatically switch keyboard layouts."
+    CFBundleDisplayName: "QwertySwitcher"
+    CFBundleName: "QwertySwitcher"
+    CFBundleVersion: "1.0.0"
+    CFBundleShortVersionString: "1.0.0"
+
+dmg:
+  title: "QwertySwitcher 1.0.0"
+  iconSize: 128
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+  window:
+    width: 540
+    height: 380
+  format: UDBZ
+  internetEnabled: false
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
