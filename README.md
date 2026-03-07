@@ -10,6 +10,9 @@
 
 Аналог Punto Switcher с полностью локальной работой
 
+<img width="2400" height="2400" alt="50715953" src="https://github.com/user-attachments/assets/7d6f9a48-09ed-4a30-b42d-71ea848d4c75" />
+
+
 </div>
 
 ---
@@ -277,7 +280,7 @@ MIT License — см. [`LICENSE`](./LICENSE)
 
 <div align="center">
 
-**Сделано с ❤️ в России**
+**Сделано ❤️ в России**
 
 [Сайт](https://qwertyswitcher.ru) • [GitHub](https://github.com/qwertyswitcher/qwertyswitcher) • [Поддержать](https://qwertyswitcher.ru/donate)
 
