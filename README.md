@@ -1,10 +1,10 @@
 # QwertySwitcher
 
-**Интеллектуальный переключатель раскладки клавиатуры RU ↔ EN для macOS, Windows и Linux**
+**Интеллектуальный переключатель раскладки клавиатуры RU ↔ EN для macOS, (в скором и для Windows и Linux)**
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -29,7 +29,7 @@
 
 **Системные требования:** macOS 10.13+
 
-1. Скачайте [**QwertySwitcher-2.0.0-universal.dmg**](https://github.com/qwertyswitcher/qwertyswitcher/releases/latest)
+1. Скачайте [**QwertySwitcher-1.0.0-universal.dmg**](https://github.com/qwertyswitcher/qwertyswitcher/releases/latest)
 2. Откройте `.dmg` и перетащите приложение в `/Applications`
 3. Запустите приложение
 4. Разрешите **Accessibility доступ** в Системных настройках
@@ -139,18 +139,6 @@ qwerty-switcher/
 
 ## 🔧 Сборка
 
-### macOS Universal Binary
-
-Один `.dmg` для M-чипов и Intel:
-
-```bash
-pnpm run electron:build:mac:universal
-```
-
-**Результат:**
-- `release/QwertySwitcher-2.0.0-universal.dmg` (~140 MB)
-- `release/QwertySwitcher-2.0.0-universal-mac.zip` (portable)
-
 ### Отдельные архитектуры
 
 ```bash
@@ -247,7 +235,7 @@ open release/QwertySwitcher-2.0.0-universal.dmg
 
 ## 🗺️ Roadmap
 
-### v2.1.0 (планируется)
+### v2.0.0 (планируется)
 
 - [ ] Windows сборка (.exe installer)
 - [ ] Linux сборка (.deb, .rpm, AppImage)
@@ -255,7 +243,7 @@ open release/QwertySwitcher-2.0.0-universal.dmg
 - [ ] Статистика в реальном времени (графики)
 - [ ] Экспорт/импорт настроек
 
-### v2.2.0
+### v2.1.0
 
 - [ ] Плагины / расширения API
 - [ ] i18n (English, Ukrainian, Belarusian)
@@ -264,7 +252,7 @@ open release/QwertySwitcher-2.0.0-universal.dmg
 
 ## 📜 История версий
 
-### v2.0.0 (текущая)
+### v1.0.0 (текущая)
 
 - ✨ Полностью локальная работа без Supabase
 - ✨ Universal Binary для macOS (M-чипы + Intel)
