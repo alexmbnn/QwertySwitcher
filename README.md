@@ -284,6 +284,6 @@ MIT License — см. [`LICENSE`](./LICENSE)
 
 [Сайт](https://qwertyswitcher.ru) • [GitHub](https://github.com/qwertyswitcher/qwertyswitcher) • [Поддержать](https://qwertyswitcher.ru/donate)
 
-© 2026 QwertySwitcher • v2.0.0
+© 2026 QwertySwitcher • v1.0.0
 
 </div>
