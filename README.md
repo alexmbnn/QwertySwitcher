@@ -29,7 +29,7 @@
 
 **Системные требования:** macOS 10.13+
 
-1. Скачайте [**QwertySwitcher-1.0.0-universal.dmg**](https://github.com/qwertyswitcher/qwertyswitcher/releases/latest)
+1. Скачайте QwertySwitcher (https://qwertyswitcher.ru/download)
 2. Откройте `.dmg` и перетащите приложение в `/Applications`
 3. Запустите приложение
 4. Разрешите **Accessibility доступ** в Системных настройках
